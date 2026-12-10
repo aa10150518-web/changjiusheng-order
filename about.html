@@ -495,6 +495,9 @@ body.page-home .brand-intro{padding-bottom:34px;}
 .sheet-handle{width:36px;height:3px;background:var(--paper2);border-radius:2px;margin:0 auto 16px;}
 .sheet-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:2px;margin-bottom:4px;}
 .sheet-sub{font-size:11px;color:var(--ink3);letter-spacing:1px;margin-bottom:16px;}
+.bouquet-picker .tier-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+#pickerOverlay .bottom-sheet:has(.bouquet-picker) > .sheet-sub,
+#pickerOverlay .bottom-sheet:has(.bouquet-picker-first) > .confirm-btn{display:none;}
 .tier-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 14px;}
 .tier-tab{border:1px solid rgba(201,168,76,.42);background:var(--paper3);color:var(--ink3);border-radius:8px;padding:10px 6px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;}
 .tier-tab.active{background:linear-gradient(135deg,#C9A84C,#8B6B1A);border-color:#8B6B1A;color:#fff;}
@@ -616,7 +619,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
     <div class="top-menu-group">
       <div class="top-menu-title">紙藝課程</div>
       <div class="top-menu-list">
-        <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 認證</span></button>
+        <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 進階</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-haoshen','paper')">好神花紙藝課 <span>供花</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-yongsi','paper')">永思花紙藝課 <span>追思</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-qifu-chengdeng','paper')">祈福誠燈課程 <span>祈福供燈</span></button>
@@ -851,7 +854,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
     <div class="course-menu-wrap" id="courseWrap-paper">
       <button class="course-menu-btn paper" type="button" onclick="toggleCourseMenu('paper',event)">紙藝課程 <span class="course-arrow">▾</span></button>
       <div class="course-menu" id="courseMenu-paper">
-        <button class="course-menu-item" type="button" onclick="jumpToCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 認證</span></button>
+        <button class="course-menu-item" type="button" onclick="jumpToCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 進階</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-haoshen','paper')">好神花紙藝課 <span>供花製作</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-yongsi','paper')">永思花紙藝課 <span>追思作品</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-qifu-chengdeng','paper')">祈福誠燈課程 <span>祈福供燈</span></button>
@@ -879,9 +882,9 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
       <img src="images/course-bouquet-02.webp" alt="小花束金紙花束課程合照" style="display: block;">
     </div>
     <div class="card-body">
-      <div class="card-tag">手作 · 入門｜認證</div>
+      <div class="card-tag">手作 · 入門｜進階</div>
       <div class="card-title">福願花束手作班</div>
-      <div class="card-subtitle">從入門到認證<br>一次學好你的祝福花禮</div>
+      <div class="card-subtitle">從入門到進階<br>一次學好你的祝福花禮</div>
       <div class="card-desc">很多人來只是想學折花束<br>學完才知道，這裡可以一路走到 JYCP 國際認證、具備開課資格<br>外面單獨的花束課給不了你這個<br><br>🌸 新手可學・課後不放生・可延伸接單</div>
     </div>
     <div class="pills">
@@ -900,7 +903,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
         </div>
         <div style="background:#FFFBEC;border:1.5px solid #C9A84C;border-radius:6px;padding:10px 12px;">
           <div>
-            <div style="font-size:14px;font-weight:500;color:var(--ink);">認證班｜NT$14,500</div>
+            <div style="font-size:14px;font-weight:500;color:var(--ink);">進階班｜NT$14,500</div>
             <div style="font-size:12px;color:var(--ink3);line-height:1.8;">完成兩束小花束與一束大花束，費用包含國際 ISO 認證。</div>
           </div>
         </div>
@@ -908,7 +911,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
     </div>
     <div class="card-footer">
       <div class="price-wrap"><div><span class="price">$6,500</span><span class="price-unit">起</span></div></div>
-      <button class="add-btn" onclick="openBouquetTierPicker()">選擇場次</button>
+      <button class="add-btn" onclick="openBouquetTierPicker()">選擇班別與城市</button>
     </div>
     <div style="padding:8px 14px 12px 18px;">
       <div style="font-size:12px;color:var(--gold3);margin-bottom:6px;letter-spacing:1px;">開課日期</div>
@@ -2003,8 +2006,35 @@ function openFuyuanBucketPicker(){pickerItem={name:'福圓追思寶桶｜工藝�
 function openRealisticFlowerPicker(){pickerItem={name:'擬真紙藝花職能檢定班',price:0,sessions:[{loc:'職能檢定',date:'三禾文創學員',detail:'以上均含檢定費',priceLabel:'NT$8,800 / 人',price:8800,itemName:'擬真紙藝花職能檢定班（三禾文創學員）'},{loc:'職能檢定',date:'非學員',detail:'以上均含檢定費',priceLabel:'NT$9,800 / 人',price:9800,itemName:'擬真紙藝花職能檢定班（非學員）'}]};selectedSession=null;document.getElementById('pickerTitle').textContent='擬真紙藝花職能檢定班｜選擇項目';document.getElementById('pickerOptions').innerHTML=pickerItem.sessions.map((s,i)=>tierOptionHtml(s,i,'')).join('');document.getElementById('pickerOverlay').classList.add('open');}
 function openOfferOrderPicker(name,options){pickerItem={name,price:0,sessions:options.map(o=>({...o,loc:'優惠款'}))};selectedSession=null;document.getElementById('pickerTitle').textContent=name+'｜選擇數量';document.getElementById('pickerOptions').innerHTML=pickerItem.sessions.map((s,i)=>tierOptionHtml(s,i,'🛒')).join('');document.getElementById('pickerOverlay').classList.add('open');}
 function openPickerCustom(){pickerItem={name:'AI 品牌實戰進階班',price:0,sessions:[{loc:'',date:'6月28日(日)',teacher:'早鳥價 $5,800',price:5800}]};selectedSession=null;document.getElementById('pickerTitle').textContent='AI 品牌實戰進階班｜選擇場次';document.getElementById('pickerOptions').innerHTML=pickerItem.sessions.map((s,i)=>tierOptionHtml(s,i,'📅')).join('');document.getElementById('pickerOverlay').classList.add('open');}
-function renderBouquetTier(type){selectedSession=null;const types=['入門班','認證班'];const sessions=pickerItem.sessions.map((s,i)=>({...s,originalIndex:i})).filter(s=>s.loc===type);document.getElementById('pickerOptions').innerHTML=`<div class="tier-tabs">${types.map(t=>`<button class="tier-tab ${t===type?'active':''}" type="button" onclick="renderBouquetTier('${t}')">${t}</button>`).join('')}</div><div class="tier-help">請先選班別，再選擇上課城市與日期</div>${sessions.map(s=>tierOptionHtml(s,s.originalIndex,'📅')).join('')}`;}
-function openBouquetTierPicker(){pickerItem={name:'福願花束手作班',price:0,sessions:[{loc:'入門班',date:'台中 5/19(二)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'入門班',date:'高雄 5/24(日)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'入門班',date:'台中 6/18(四)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'入門班',date:'台中 6/30(二)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'入門班',date:'高雄 6/27(六)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'入門班',date:'屏東 7月4日(六)',detail:'入門班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$6,500',price:6500},{loc:'認證班',date:'台中 6/18(四)',detail:'認證班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$14,500',price:14500},{loc:'認證班',date:'台中 6/30(二)',detail:'認證班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$14,500',price:14500},{loc:'認證班',date:'高雄 6/27(六)',detail:'認證班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$14,500',price:14500},{loc:'認證班',date:'屏東 7月4日(六)',detail:'認證班',teacherName:'林韵媃・潘怡婷',priceLabel:'NT$14,500',price:14500}]};document.getElementById('pickerTitle').textContent='福願花束手作班｜選擇班別';renderBouquetTier('入門班');document.getElementById('pickerOverlay').classList.add('open');}
+function renderBouquetTier(type){
+  selectedSession=null;
+  const tiers=[
+    {name:'入門班',price:6500,priceLabel:'NT$6,500'},
+    {name:'進階班',price:14500,priceLabel:'NT$14,500'}
+  ];
+  const tier=tiers.find(option=>option.name===type);
+  pickerItem.sessions=tier ? ['台中','高雄','屏東'].map(city=>({
+    loc:tier.name,
+    date:city,
+    detail:tier.name,
+    teacherName:'林韵媃・潘怡婷',
+    priceLabel:tier.priceLabel,
+    price:tier.price
+  })) : [];
+  const tabs=tiers.map(option=>`<button class="tier-tab ${option.name===type?'active':''}" type="button" aria-pressed="${option.name===type}" onclick="renderBouquetTier('${option.name}')">${option.name}｜${option.priceLabel}</button>`).join('');
+  const cityOptions=pickerItem.sessions.map((session,index)=>tierOptionHtml(session,index,'📍')).join('');
+  document.getElementById('pickerTitle').textContent=pickerItem.name+'｜'+(tier?'選擇城市':'選擇班別');
+  document.getElementById('pickerOptions').innerHTML=`<div class="bouquet-picker${tier?'':' bouquet-picker-first'}">
+    <div class="tier-help">第 1 步｜選擇班別</div>
+    <div class="tier-tabs">${tabs}</div>
+    ${tier?`<div class="tier-help">第 2 步｜選擇上課城市</div>${cityOptions}`:''}
+  </div>`;
+}
+function openBouquetTierPicker(){
+  pickerItem={name:'福願花束手作班',price:0,sessions:[]};
+  renderBouquetTier();
+  document.getElementById('pickerOverlay').classList.add('open');
+}
 function confirmSession(){if(selectedSession===null){alert('請選擇項目');return;}const s=pickerItem.sessions[selectedSession];const price=s.price||pickerItem.price;const label=s.itemName?s.itemName:s.teacherName?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacherName}）`:s.loc==='課程班別'?`${pickerItem.name}（${s.date} · ${s.teacher}）`:s.teacher?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacher}）`:`${pickerItem.name}（${s.loc} ${s.date}）`;addToCartRaw(label,price);closeOverlay('pickerOverlay');showToast('✓ 已加入清單');}
 function addDirect(name,price,btn,origLabel){addToCartRaw(name,price);if(btn){btn.classList.add('added');btn.textContent='✓ 已加入';setTimeout(()=>{btn.classList.remove('added');btn.textContent=origLabel;},2000);}showToast('✓ 已加入清單');}
 function addToCartRaw(name,price){const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price,qty:1});updateCount();trackEvent('add_to_cart',{currency:analyticsCurrency,value:price||0,item_name:name,item_category:orderCategoryForItem(name)});}
