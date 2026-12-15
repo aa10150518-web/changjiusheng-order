@@ -28,6 +28,8 @@
     .action{display:inline-block;margin-top:.2rem;padding:.48rem .85rem;background:var(--accent);color:white;border-radius:.35rem;text-decoration:none}
     footer{padding-block:1.2rem;border-top:1px solid var(--border);color:var(--muted)}
     @media(max-width:38rem){.grid{grid-template-columns:1fr}}
+    .subject-photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem;margin:0 0 1rem}
+    .subject-photos img{display:block;width:100%;height:clamp(11rem,30vw,17rem);object-fit:contain;background:#f6f0e4;border-radius:.35rem}
   </style>
 </head>
 <body>
@@ -44,6 +46,7 @@
     <section aria-labelledby="public-exams">
       <h2 id="public-exams">對外開放報考</h2>
       <article>
+        <div class="subject-photos"><img src="images/cert-scene-01.webp" alt="昌久貹國際技能認證合照" loading="lazy" decoding="async"></div>
         <h3>初級紙藝師</h3>
         <p>開放對外報考。請透過官方 LINE 詢問報考資格、考核內容、費用與場次。</p>
         <a class="action" href="https://line.me/ti/p/~lovebaby15">詢問初級紙藝師報考</a>
@@ -53,22 +56,26 @@
       <h2 id="certification-courses">課程含認證考核</h2>
       <div class="grid">
         <article>
-          <h3>焰旺來（鳳梨）</h3>
+          <div class="subject-photos"><img src="images/course-yanwanglai.jpg" alt="焰旺來小鳳梨認證班海報" loading="lazy" decoding="async"></div>
+        <h3>焰旺來（鳳梨）</h3>
           <p>完成一對焰旺來金紙小鳳梨。學費包含材料乙份與國際 ISO 認證考核乙次。</p>
           <a href="courses.html#course-yanwanglai">查看焰旺來課程</a>
         </article>
         <article>
-          <h3>福願花束</h3>
+          <div class="subject-photos"><img src="images/course-bouquet-01.webp" alt="福願花束課程作品合照" loading="lazy" decoding="async"></div>
+        <h3>福願花束</h3>
           <p>認證考核包含在進階班。課程會完成兩束小花束與一束大花束。</p>
           <a href="courses.html#course-bouquet">查看福願花束課程</a>
         </article>
         <article>
-          <h3>福圓寶桶</h3>
+          <div class="subject-photos"><img src="images/course-fuyuan-bucket-01.webp" alt="福圓追思寶桶課程海報" loading="lazy" decoding="async"></div>
+        <h3>福圓寶桶</h3>
           <p>練習桶身架構、紙錢配置與蓮花擺飾，完成一桶作品。學費已含職能檢定費。</p>
           <a href="courses.html#course-fuyuan">查看福圓寶桶課程</a>
         </article>
         <article>
-          <h3>小法船＋2.0 小龍船</h3>
+          <div class="subject-photos"><img src="images/product-fachuan-01.webp" alt="小法船作品參考" loading="lazy" decoding="async"><img src="images/product-small-dragon-boat-01.webp" alt="小龍船作品參考" loading="lazy" decoding="async"></div>
+        <h3>小法船＋2.0 小龍船</h3>
           <p>雙作品課程含認證考核。上課安排與報名資訊可透過官方 LINE 詢問。</p>
           <a href="https://line.me/ti/p/~lovebaby15">詢問小法船與小龍船課程</a>
         </article>
