@@ -30,6 +30,8 @@
     @media(max-width:38rem){.grid{grid-template-columns:1fr}}
     .subject-photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem;margin:0 0 1rem}
     .subject-photos img{display:block;width:100%;height:clamp(11rem,30vw,17rem);object-fit:contain;background:#f6f0e4;border-radius:.35rem}
+    .subject-photos-portrait{--photo-height:clamp(15rem,50vw,28rem);position:relative;height:var(--photo-height);background:#f6f0e4;border-radius:.35rem;overflow:hidden;}
+    .subject-photos-portrait img{position:absolute;top:50%;left:50%;width:min(var(--photo-height),125%);height:auto;transform:translate(-50%,-50%) rotate(90deg);}
   </style>
 </head>
 <body>
@@ -46,7 +48,7 @@
     <section aria-labelledby="public-exams">
       <h2 id="public-exams">對外開放報考</h2>
       <article>
-        <div class="subject-photos"><img src="images/cert-scene-01.webp" alt="昌久貹國際技能認證合照" loading="lazy" decoding="async"></div>
+        <div class="subject-photos subject-photos-portrait"><img src="images/cert-paper-artist-beginner.jpg" alt="初級紙藝師認證學術科講義封面" decoding="async"></div>
         <h3>初級紙藝師</h3>
         <p>開放對外報考。請透過官方 LINE 詢問報考資格、考核內容、費用與場次。</p>
         <a class="action" href="https://line.me/ti/p/~lovebaby15">詢問初級紙藝師報考</a>
