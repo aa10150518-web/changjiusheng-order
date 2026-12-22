@@ -62,3 +62,44 @@ html.m-lock{overflow:hidden}
   #cjs-networks{right:calc(100% + 12px);bottom:0;max-height:min(48vh,calc(100dvh - 100px - env(safe-area-inset-bottom)));overflow:auto}
   html:has(#cjs-tools){scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 }
+.easy-box,.easy-story,.easy-review{display:none}
+.easy-dialog{margin:auto;width:min(90vw,360px);padding:24px;color:#482918;background:#fffaf1;border:1px solid #ddc69b;border-radius:18px;line-height:1.7}
+.easy-dialog::backdrop{background:#27100588}
+.easy-dialog h2{font-size:20px}
+.easy-dialog button{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid #976534;border-radius:9px;background:#632f22;color:white;font-size:16px;cursor:pointer}
+.easy-dialog button:last-child{background:white;color:#632f22}
+#modalBody [aria-invalid=true]{outline:2px solid #a33120}
+.easy-error{font-size:14px;color:#97251b;margin:6px 0}
+@media(max-width:760px){
+ .page-courses .easy-courses,#tab-products .easy-products{display:block;margin:16px auto;width:min(92%,560px);background:#fffaf1;border:1px solid #dac397;border-radius:14px;padding:14px;box-sizing:border-box}
+ .easy-box h2{font-size:19px;color:#603221;text-align:center;margin:0 0 12px}
+ .easy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .easy-box :is(.easy-jump,a,summary),.page-home .easy-story{box-sizing:border-box;display:flex;justify-content:center;align-items:center;text-align:center;min-height:48px;background:#fffef9;border:1px solid #dcc397;color:#5b301b;padding:7px;border-radius:8px;text-decoration:none;font:600 15px/1.5 "Microsoft JhengHei",sans-serif;cursor:pointer;width:100%}
+ .easy-box summary{background:#612e21;color:white;margin-top:10px}
+ .easy-box summary:after{content:'＋';margin-left:8px}
+ .easy-box details[open] summary:after{content:'－'}
+ .easy-box details>*+*{margin-top:6px}
+ .easy-box .easy-ask{background:#106e43;color:white}
+ .page-home .easy-story{width:90%;margin:0 auto 14px}
+ .page-home .easy-intro:not(.easy-expanded){display:none!important}
+ .page-home .brand-intro{padding-block:16px}
+ .page-home .hero{min-height:0;padding-block:30px}
+ #tab-products .easy-products{width:100%;padding:10px}
+ .easy-products #product-category-switch{display:grid;grid-template-columns:1fr 1fr;margin:0 0 10px;gap:8px}
+ .easy-products .product-category-btn{padding:9px 4px;min-height:48px;text-align:center}
+ .easy-products .product-category-btn.active{background:#612e21;color:white}
+ .easy-products .product-category-btn.active span{color:white}
+ .easy-products .product-category-btn small,#tab-products[data-product-category=blessing] .easy-memorial,#tab-products[data-product-category=memorial] .easy-blessing{display:none}
+ body :is(.add-btn,.offer-btn,.mini-inquiry-btn,.mini-line-btn,.confirm-btn,.submit-btn,.course-menu-item,.pay-opt,.picker-option){min-height:48px!important}
+ body :is(.work-link,.official-link,.course-menu-btn,.festival-item a,.all-days,main aside a,main figure button,body:has(#cjs-contact[data-product]) main a){min-height:44px}
+ body :is(.work-link,.festival-item a,main aside a){display:inline-flex;align-items:center}
+ body :is(.modal-overlay,.overlay) :is(input,select,textarea){font-size:16px!important;min-height:48px}
+ #modalBody .form-row:has(#f-phone){display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .easy-review{display:block;color:#553420;background:#fff8ea;border:1px solid #dbc093;padding:14px;border-radius:10px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+}
+.easy-inquire{display:none}
+@media(max-width:760px){
+ #tab-products .easy-inquire{display:flex;align-items:center;justify-content:center;min-height:48px;background:#116e43;border-radius:10px;color:white;text-decoration:none;margin:8px}
+ main figure #hero span{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+ #tab-courses .card a,body:has(#cjs-contact[data-product]) main a:not([class]){min-height:44px;display:inline-flex;align-items:center}
+}

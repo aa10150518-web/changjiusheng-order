@@ -591,7 +591,7 @@ textarea{resize:vertical;height:70px;}
 @media(max-width:600px){.hero-slide-1{background-image:url("images/responsive/home-hero-new-01.webp-480.webp")!important}.hero-slide-2{background-image:url("images/responsive/work-hero-01.webp-480.webp")!important}.hero-slide-3{background-image:url("images/responsive/work-hero-02.webp-480.webp")!important}.hero-slide-4{background-image:url("images/responsive/product-yongsi-01.webp-480.webp")!important}.hero-slide-5{background-image:url("images/responsive/work-hero-04.webp-480.webp")!important}}
 </style>
 <link rel="stylesheet" href="festivals.css"><script defer src="festival-dates.js"></script><script defer src="festivals.js"></script>
-<link rel="stylesheet" href="/cjs-site.css?v=dock2">
+<link rel="stylesheet" href="/cjs-site.css?v=easy3">
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments)}
@@ -599,7 +599,7 @@ gtag('js',new Date());
 gtag('config','G-XD5Q3EX613');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XD5Q3EX613"></script>
-<script defer src="/cjs-site.js?v=dock2"></script>
+<script defer src="/cjs-site.js?v=easy3"></script>
 </head>
 <body>
 <script>
@@ -1435,12 +1435,12 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
     <div class="modal-head"><h2 id="checkoutTitle">填寫訂單資料</h2><button class="close-btn" onclick="closeOverlay('modalOverlay')">✕</button></div>
     <div class="modal-body" id="modalBody">
       <div class="order-summary"><div class="os-title">訂單明細</div><div id="summaryItems"></div><div class="st"><span>總計</span><span id="summaryTotal"></span></div><div id="checkoutContext" style="margin-top:10px;font-size:13px;color:var(--gold3);font-weight:700;">訂單類型：報名課程</div></div>
-      <div class="fg"><label>姓名 <span class="req">*</span></label><input type="text" id="f-name" placeholder="請輸入真實姓名"></div>
+      <div class="fg"><label>姓名 <span class="req">*</span></label><input type="text" id="f-name" autocomplete="name" placeholder="請輸入真實姓名"></div>
       <div class="form-row" style="margin-bottom:14px">
-        <div><label>電話 <span class="req">*</span></label><input type="tel" id="f-phone" placeholder="0912-345-678"></div>
+        <div><label>電話 <span class="req">*</span></label><input type="tel" id="f-phone" autocomplete="tel" placeholder="0912-345-678"></div>
         <div><label>LINE ID <span class="req">*</span></label><input type="text" id="f-line" placeholder="請輸入 LINE ID"></div>
       </div>
-      <div class="fg"><label>Email <span class="req">*</span></label><input type="email" id="f-email" placeholder="example@email.com" required></div>
+      <div class="fg"><label>Email <span class="req">*</span></label><input type="email" id="f-email" autocomplete="email" placeholder="example@email.com" required></div>
       <div class="form-row" style="margin-bottom:14px;">
         <div id="cityFieldWrap">
           <label id="cityLabel">居住縣市</label>
@@ -2073,9 +2073,9 @@ function openBouquetTierPicker(){
   renderBouquetTier();
   document.getElementById('pickerOverlay').classList.add('open');
 }
-function confirmSession(){if(selectedSession===null){alert('請選擇項目');return;}const s=pickerItem.sessions[selectedSession];const price=s.price||pickerItem.price;const label=s.itemName?s.itemName:s.teacherName?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacherName}）`:s.loc==='課程班別'?`${pickerItem.name}（${s.date} · ${s.teacher}）`:s.teacher?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacher}）`:`${pickerItem.name}（${s.loc} ${s.date}）`;addToCartRaw(label,price);closeOverlay('pickerOverlay');showToast('✓ 已加入清單');}
-function addDirect(name,price,btn,origLabel){addToCartRaw(name,price);if(btn){btn.classList.add('added');btn.textContent='✓ 已加入';setTimeout(()=>{btn.classList.remove('added');btn.textContent=origLabel;},2000);}showToast('✓ 已加入清單');}
-function addToCartRaw(name,price){const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price,qty:1});updateCount();trackEvent('add_to_cart',{currency:analyticsCurrency,value:price||0,item_name:name,item_category:orderCategoryForItem(name)});}
+function confirmSession(){if(selectedSession===null){alert('請選擇項目');return;}const s=pickerItem.sessions[selectedSession];const price=s.price||pickerItem.price;const label=s.itemName?s.itemName:s.teacherName?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacherName}）`:s.loc==='課程班別'?`${pickerItem.name}（${s.date} · ${s.teacher}）`:s.teacher?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacher}）`:`${pickerItem.name}（${s.loc} ${s.date}）`;if(addToCartRaw(label,price)===false)return;closeOverlay('pickerOverlay');showToast('✓ 已加入清單');}
+function addDirect(name,price,btn,origLabel){if(addToCartRaw(name,price)===false)return;if(btn){btn.classList.add('added');btn.textContent='✓ 已加入';setTimeout(()=>{btn.classList.remove('added');btn.textContent=origLabel;},2000);}showToast('✓ 已加入清單');}
+function addToCartRaw(name,price){if(window.cjsCheckCart?.(name)===false)return false;const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price,qty:1});updateCount();trackEvent('add_to_cart',{currency:analyticsCurrency,value:price||0,item_name:name,item_category:orderCategoryForItem(name)});}
 function updateCount(){const n=cart.reduce((s,i)=>s+i.qty,0);try{sessionStorage.setItem('cjs-basket',JSON.stringify(cart))}catch{}document.querySelectorAll('.m-cart span').forEach(b=>b.textContent=n||'');const el=document.getElementById('cartCount');el.textContent=n;el.style.display=n>0?'flex':'none';}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
@@ -2242,7 +2242,7 @@ let isSubmittingOrder=false;async function submitOrder(){
   const pay=document.querySelector('.pay-opt.selected')?.textContent?.trim()||'未選擇';
   const paymentForRecord=paymentTextForRecord(pay,type);
   const paymentAccount=paymentAccountForType(type);
-  if(!n||!p||!l){alert('請填寫姓名、電話及 LINE ID');return;}
+  if(!n||!p||!l){const el=document.getElementById(!n?'f-name':!p?'f-phone':'f-line');alert('請填寫姓名、電話及 LINE ID');el.focus();return;}
   if(!e){alert('請填寫 Email，系統才寄得出報名成功與課前通知。');document.getElementById('f-email')?.focus();return;}
   if(!isValidEmail(e)){alert('請填寫正確的 Email 格式。');document.getElementById('f-email')?.focus();return;}
   if(isProduct)applyPickupAddressIfNeeded();

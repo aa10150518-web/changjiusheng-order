@@ -143,3 +143,130 @@
   window.addEventListener('pageshow',e=>{if(e.persisted){restore();if(document.querySelector('#cartOverlay.open'))renderCart()}})
   if(document.querySelector('#cartOverlay.open'))renderCart()
 })()
+;(()=>{
+  const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+  const mobile=matchMedia('(max-width:760px)')
+  const line=text=>'https://line.me/R/oaMessage/%40929rrwer/?'+encodeURIComponent(text)
+  const inquire=name=>line('您好，我想詢問昌久貹的「'+name+'」。想了解訂製價格、製作時間及取貨方式，謝謝。')
+  const work=q('#cjs-contact')?.dataset.name
+  if(work)all('a[href="https://line.me/R/ti/p/@929rrwer"]').forEach(a=>a.href=inquire(work))
+  if(!q('#tab-products'))return
+  function node(tag,cls,text){
+    const el=document.createElement(tag)
+    el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  function jump(parent,label,target){
+    const btn=node('button','easy-jump',label)
+    btn.type='button'
+    btn.onclick=()=>scrollToTarget(target,12)
+    parent.append(btn)
+  }
+  const courses=node('section','easy-box easy-courses')
+  courses.innerHTML='<h2>想學什麼課程？</h2><div class="easy-grid"></div><details><summary>查看課程與場次選項</summary></details>'
+  q('#cjs-mobile').after(courses)
+  const grid=courses.querySelector('div'),list=courses.querySelector('details')
+  jump(grid,'紙藝入門',q('#course-bouquet'))
+  jump(grid,'進階課程',q('#course-haoshen'))
+  grid.insertAdjacentHTML('beforeend','<a href="/#tab-cert">國際認證</a>')
+  jump(grid,'行銷課程',q('#sec-marketing'))
+  all('#tab-courses .card[id^="course-"]').forEach(card=>jump(list,card.querySelector('.card-title').textContent,card))
+  const ask=node('a','easy-ask','LINE 詢問近期開課日期')
+  ask.href=line('您好，我想了解近期開課的日期、上課地點和剩餘名額，謝謝。')
+  ask.target='_blank';ask.rel='noopener'
+  list.querySelector("summary").after(ask)
+  const intro=q('.brand-intro-inner.home-only')
+  if(intro){
+    const btn=node('button','easy-story','展開品牌與服務介紹 ＋')
+    btn.setAttribute('aria-expanded','false')
+    btn.onclick=()=>{
+      const on=intro.classList.toggle('easy-expanded')
+      btn.setAttribute('aria-expanded',String(on))
+      btn.textContent=on?'收合介紹 －':'展開品牌與服務介紹 ＋'
+    }
+    intro.before(btn)
+    intro.classList.add('easy-intro')
+  }
+  const cats=q('#product-category-switch'),anchor=document.createComment('categories')
+  cats.before(anchor)
+  const products=node('div','easy-box easy-products')
+  q('#product-monthly-offers').before(products)
+  const positionCats=()=>mobile.matches?products.prepend(cats):anchor.after(cats)
+  positionCats();mobile.addEventListener('change',positionCats)
+  for(const type of ['blessing','memorial']){
+    const links=node('div','easy-grid easy-'+type)
+    products.append(links)
+    const cards=all('#tab-products .product-'+type+' .mini-card[id],#tab-products .card.product-'+type+'[id]')
+    for(const card of cards){
+      const title=card.querySelector('.mini-title,.card-title')?.textContent.trim()
+      if(!title)continue
+      jump(links,title.split('｜')[0],card)
+      const contact=card.querySelectorAll('a[href="https://line.me/R/ti/p/@929rrwer"]')
+      contact.forEach(a=>a.href=inquire(title))
+      if(!contact.length&&!card.querySelector('a[href*="line.me"]')){
+        const link=node('a','easy-inquire','LINE 詢問')
+        link.href=inquire(title);link.target='_blank';link.rel='noopener'
+        link.onclick=e=>e.stopPropagation()
+        card.append(link)
+      }
+    }
+  }
+  const labels={course:'課程',product:'作品',certification:'認證',competition:'競賽'}
+  const notice=node('dialog','easy-dialog')
+  notice.innerHTML='<h2>不同類別需分開下單</h2><p></p><button type="button">先結帳</button><button type="button">繼續瀏覽</button>'
+  document.body.append(notice)
+  notice.lastElementChild.onclick=()=>notice.close()
+  notice.querySelector('button').onclick=()=>{
+    notice.close()
+    closeOverlay('pickerOverlay')
+    openCart()
+  }
+  window.cjsCheckCart=name=>{
+    const old=cartCategories()[0],next=orderCategoryForItem(name)
+    if(!old||old===next)return true
+    notice.querySelector('p').textContent='購物車已有'+labels[old]+'，這次選的'+labels[next]+'尚未加入。原有清單已保留。'
+    notice.querySelector('button').textContent='先結帳'+labels[old]
+    notice.showModal()
+    return false
+  }
+  const form=q('#modalBody')
+  const review=node('div','easy-review')
+  form.querySelector('.submit-btn').before(review)
+  const summary=q('#summaryItems')
+  new MutationObserver(()=>{
+    review.textContent='送出前確認'
+    for(const item of cart)review.append(node('div','',item.name+' × '+item.qty))
+    review.append(node('strong','','總計　'+q('#summaryTotal').textContent))
+    if(cart.some(i=>!i.price)&&cart.some(i=>i.price))review.append(node('div','','以上金額未含洽詢項目'))
+    form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))
+    form.querySelectorAll('.easy-error').forEach(el=>el.remove())
+  }).observe(summary,{childList:true})
+  for(const el of form.querySelectorAll('input,textarea,select')){
+    const label=el.parentElement.querySelector('label')
+    if(label&&el.id)label.htmlFor=el.id
+    el.addEventListener('input',()=>{
+      el.removeAttribute('aria-invalid')
+      if(el.nextElementSibling?.classList.contains('easy-error'))el.nextElementSibling.remove()
+    })
+  }
+  form.querySelector('.submit-btn').addEventListener('click',e=>{
+    const required=['name','phone','line','email','delivery-method','city','district','address','team-members']
+    for(const id of required){
+      if((id==='city'||id==='district')&&(currentOrderType()!=='product'||!deliveryNeedsRegion(q('#f-delivery-method').value)))continue
+      const el=q('#f-'+id)
+      if(!el?.offsetWidth||el.disabled||el.readOnly)continue
+      const invalid=id==='email'&&el.value.trim()&&!isValidEmail(el.value.trim())
+      if(!invalid&&el.value.trim())continue
+      e.stopImmediatePropagation();e.preventDefault()
+      if(!el.hasAttribute('aria-invalid')){
+        el.setAttribute('aria-invalid','true')
+        const err=node('div','easy-error',invalid?'請確認 Email 格式':'請填寫或選擇此欄位')
+        err.setAttribute('role','alert');el.after(err)
+      }
+      el.focus({preventScroll:true})
+      el.scrollIntoView({block:'center'})
+      break
+    }
+  },true)
+})()
