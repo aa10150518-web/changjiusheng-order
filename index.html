@@ -651,14 +651,14 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
   </div>
 </div>
 <div class="tabs">
-  <a class="tab" href="index.html">首頁</a>
+  <a class="tab" href="/">首頁</a>
   <a class="tab tab-with-menu" href="courses.html">📚 課程專區 <span class="tab-arrow-btn" role="button" aria-label="展開課程選單" onclick="toggleTopMenu('courses',event)">▾</span></a>
-  <a class="tab tab-with-menu" href="index.html#tab-products" onclick="goPageTab('products');return false;">🌸 作品訂製 <span class="tab-arrow-btn" role="button" aria-label="展開作品選單" onclick="toggleTopMenu('products',event)">▾</span></a>
+  <a class="tab tab-with-menu" href="/#tab-products" onclick="goPageTab('products');return false;">🌸 作品訂製 <span class="tab-arrow-btn" role="button" aria-label="展開作品選單" onclick="toggleTopMenu('products',event)">▾</span></a>
   <a class="tab" href="festivals.html">節慶日曆</a>
   <a class="tab" href="paper-school.html">金紙小學堂</a>
   <a class="tab" href="about.html">關於我們</a>
-  <a class="tab tab-with-menu" href="index.html#tab-cert" onclick="goPageTab('cert');return false;">📜 國際認證 <span class="tab-arrow-btn" role="button" aria-label="展開國際認證選單" onclick="toggleTopMenu('cert',event)">▾</span></a>
-  <a class="tab" href="index.html#tab-comp" onclick="goPageTab('comp');return false;">🏆 國際競賽回顧</a>
+  <a class="tab tab-with-menu" href="/#tab-cert" onclick="goPageTab('cert');return false;">📜 國際認證 <span class="tab-arrow-btn" role="button" aria-label="展開國際認證選單" onclick="toggleTopMenu('cert',event)">▾</span></a>
+  <a class="tab" href="/#tab-comp" onclick="goPageTab('comp');return false;">🏆 國際競賽回顧</a>
 </div>
 <div class="top-menu-panel" id="topMenu-courses">
   <div class="top-menu-inner">
@@ -2045,8 +2045,8 @@ function jumpTopCourse(courseId,type){closeTopMenus();if(currentPageName()!=='co
 function jumpTopProduct(category,targetId){closeTopMenus();const tab=topTabFor('products');if(tab)switchTab(tab,'products',false);setTimeout(()=>{const btn=document.querySelector(`[data-product-category-btn="${category}"]`);switchProductCategory(category,btn);setTimeout(()=>scrollToTarget(document.getElementById(targetId)),80);},80);}
 document.addEventListener('click',e=>{if(!e.target.closest('.course-menu-wrap'))closeCourseMenus();if(!e.target.closest('.top-menu-panel')&&!e.target.closest('.tab-with-menu'))closeTopMenus();});
 function goTab(id){const targetTab=topTabFor(id)||[...document.querySelectorAll('.tab')].find(t=>(t.getAttribute('onclick')||'').includes("'"+id+"'"));if(targetTab)switchTab(targetTab,id,false);setTimeout(()=>scrollToTabStart(id),60);}
-function goPageTab(id){if(currentPageName()==='home'){goTab(id);return;}location.href='index.html#tab-'+id;}
-const brandWrap=document.querySelector('.brand-wrap');if(brandWrap){brandWrap.setAttribute('role','button');brandWrap.setAttribute('tabindex','0');brandWrap.addEventListener('click',()=>{if(currentPageName()==='home')backToTop();else location.href='index.html';});brandWrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(currentPageName()==='home')backToTop();else location.href='index.html';}});}
+function goPageTab(id){if(currentPageName()==='home'){goTab(id);return;}location.href='/#tab-'+id;}
+const brandWrap=document.querySelector('.brand-wrap');if(brandWrap){brandWrap.setAttribute('role','button');brandWrap.setAttribute('tabindex','0');brandWrap.addEventListener('click',()=>{if(currentPageName()==='home')backToTop();else location.href='/';});brandWrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(currentPageName()==='home')backToTop();else location.href='/';}});}
 function switchProductCategory(category,btn){const wrap=document.getElementById('tab-products');if(!wrap)return;if(!btn)btn=wrap.querySelector(`[data-product-category-btn="${category}"]`);wrap.dataset.productCategory=category;wrap.querySelectorAll('.product-category-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 function openPicker(name,price,sessions){pickerItem={name,price,sessions};selectedSession=null;document.getElementById('pickerTitle').textContent=name+'｜選擇場次';document.getElementById('pickerOptions').innerHTML=sessions.map((s,i)=>`<div class="session-opt" onclick="selectSess(this,${i})"><div class="radio"><div class="radio-dot"></div></div><div><div class="s-loc">📍 ${s.loc}</div><div class="s-date">📅 ${s.date}</div>${s.teacher?`<div class="s-teacher-d">👩‍🏫 ${s.teacher}</div>`:''}</div></div>`).join('');document.getElementById('pickerOverlay').classList.add('open');}
 function selectSess(el,i){document.querySelectorAll('.session-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');selectedSession=i;}
