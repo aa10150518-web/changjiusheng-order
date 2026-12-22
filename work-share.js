@@ -1,6 +1,8 @@
 ;(()=>{
   const root=document.getElementById('work-share')
-  const {product,name}=document.getElementById('cjs-contact').dataset
+  const course=root.dataset.course
+  const product=course||document.getElementById('cjs-contact').dataset.product
+  const name=root.dataset.title||document.getElementById('cjs-contact').dataset.name
   const url=document.querySelector('link[rel=canonical]').href
   const title='昌久貹｜'+name
   const message=title+'\n'+url
@@ -9,16 +11,21 @@
   panel.id='work-sheet'
   panel.setAttribute('aria-label','分享作品')
   panel.innerHTML='<div class="ws-title">分享作品<button aria-label="關閉">×</button></div><div class="ws-card"><img alt=""><div><strong></strong><small>昌久貹・作品訂製</small></div></div><div class="ws-row"><button data-method="line"><i>LINE</i>LINE</button><button data-method="facebook"><i>f</i>Facebook</button><button data-method="copy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg></i>複製連結</button><button data-method="native"><i>•••</i>更多</button></div><output aria-live="polite"></output><textarea readonly hidden aria-label="分享文字"></textarea><button class="ws-cancel">取消</button>'
+  if(course){
+    root.innerHTML=root.innerHTML.replaceAll('作品','課程')
+    panel.innerHTML=panel.innerHTML.replaceAll('作品','課程')
+    panel.setAttribute('aria-label','分享課程')
+  }
   document.body.append(panel)
   const q=s=>panel.querySelector(s),status=q('output'),manual=q('textarea')
   q('strong').textContent=name
   manual.value=message
   function track(event,method){
-    window.gtag?.('event',event,{method,content_type:'product',item_id:product,item_name:name})
+    window.gtag?.('event',event,{method,content_type:course?'course':'product',item_id:product,item_name:name})
   }
   root.querySelector('button').onclick=()=>{
-    q('img').src=document.querySelector('#hero img')?.currentSrc||'/cjs-elegant-badge.png'
-    status.textContent='分享昌久貹作品名稱與官網連結'
+    q('img').src=course?document.querySelector('#hero img:not([hidden])').src:document.querySelector('#hero img')?.currentSrc||'/cjs-elegant-badge.png'
+    status.textContent='分享'+title+'與官網連結'
     manual.hidden=true
     panel.showModal()
     track('share_open','menu')
@@ -46,7 +53,7 @@
         status.textContent='已交給裝置分享'
       }else if(method==='copy'){
         await navigator.clipboard.writeText(message)
-        status.textContent='已複製昌久貹作品名稱與連結'
+        status.textContent='已複製'+title+'與連結'
       }else{
         const target=method==='line'?'https://line.me/R/share?text='+encodeURIComponent(message):'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)
         window.open(target,'_blank','noopener,noreferrer')
