@@ -55,3 +55,10 @@ html.m-lock{overflow:hidden}
  #cjs-menu .m-list a:is(:nth-child(6),:nth-child(11)):before{content:"";position:absolute;top:-9px;left:8px;right:8px;border-top:1px solid #e8d8bd}
  #cjs-menu .m-list a.m-line{justify-content:center;background:#137948;color:white;border-radius:12px;margin-top:15px}
 }
+@media(max-width:760px),(orientation:landscape) and (pointer:coarse) and (max-height:480px){
+  #cjs-tools{flex-direction:column;gap:12px;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  #cjs-tools>button[data-top],#cjs-tools>.cjs-line,#cjs-tools .cjs-share>button{width:48px;height:48px;border-radius:50%;padding:0;letter-spacing:0}
+  #cjs-tools .cjs-line span span{display:none}
+  #cjs-networks{right:calc(100% + 12px);bottom:0;max-height:min(48vh,calc(100dvh - 100px - env(safe-area-inset-bottom)));overflow:auto}
+  html:has(#cjs-tools){scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
+}

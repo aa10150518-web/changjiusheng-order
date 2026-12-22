@@ -27,7 +27,7 @@
     top.hidden=scrollY<240
     const mobile=matchMedia('(max-width: 1150px)').matches
     let shift=0
-    if(mobile&&menu.hidden&&dock.offsetWidth){
+    if(mobile&&menu.hidden&&dock.offsetWidth&&getComputedStyle(dock).flexDirection==="row"){
       const edge=innerWidth-dock.offsetWidth-14
       const bottom=innerHeight-parseFloat(getComputedStyle(dock).bottom)
       for(const y of [bottom-5,bottom-24,bottom-43]){
