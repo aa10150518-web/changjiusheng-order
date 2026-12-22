@@ -27,3 +27,31 @@ body:has(.overlay.open,.modal-overlay.open,.product-lightbox.open,dialog[open],.
 #cjs-networks{right:-28px;bottom:calc(100% + 8px);max-height:48vh;overflow:auto}
 #cjs-contact .cjs-row{gap:0}
 }
+#cjs-mobile,#cjs-menu:not([open]){display:none}
+html.m-lock{overflow:hidden}
+@media(max-width:760px){
+ body:has(>#cjs-mobile)>:is(header,.top-bar,.header,.tabs),body:has(>#cjs-mobile)>main.wrap>.nav{display:none!important}
+ html:has(#cjs-mobile){scroll-padding-top:124px}
+ #cjs-mobile,#cjs-menu{display:block;box-sizing:border-box;margin:0;padding:0;border:0;background:#fffcf4;color:#372216;font:16px/1.4 "Microsoft JhengHei",sans-serif;letter-spacing:normal;text-align:left;width:100%}
+ #cjs-mobile{position:sticky;top:0;z-index:145}
+ #cjs-menu[open]{position:fixed;inset:0;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
+ #cjs-menu:not([open]){display:none}
+ :is(#cjs-mobile,#cjs-menu) :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:inherit;background:none;text-decoration:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;white-space:nowrap;min-height:44px;gap:5px}
+ :is(#cjs-mobile,#cjs-menu) .m-row{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(6px,3vw,16px);height:75px;background:#fffdf8;border-bottom:1px solid #e9dcc4;font-size:14px;position:sticky;top:0;z-index:1}
+ :is(#cjs-mobile,#cjs-menu) .m-row>*{width:76px}
+ :is(#cjs-mobile,#cjs-menu) .m-brand{width:auto;font:bold clamp(18px,5.9vw,23px) serif;letter-spacing:2px;gap:8px}
+ .m-row .m-brand img{width:clamp(34px,11vw,43px);height:auto;border-radius:50%}
+ .m-row .m-cart{position:relative}
+ .m-cart span:not(:empty){position:absolute;right:0;top:-6px;background:#942516;color:white;padding:0 5px;border-radius:14px;font-size:12px}
+ #cjs-mobile .m-links{display:flex;align-items:center;background:#55271e;color:#fff5db;height:50px}
+ #cjs-mobile .m-links a{flex:1;font-weight:bold;letter-spacing:1px;position:relative}
+ .m-links a+a:before{content:"";position:absolute;left:0;height:20px;border-left:1px solid #aa7961}
+ #cjs-menu .m-list{padding:14px 18px calc(30px + env(safe-area-inset-bottom))}
+ #cjs-menu .m-list a{height:clamp(45px,6.35dvh,54px);justify-content:flex-start;padding:0 12px;gap:14px;font-weight:bold}
+ #cjs-menu .m-list a:not(.m-line):after{content:"›";margin-left:auto;color:#ad844b;font:22px serif}
+ #cjs-menu .m-list a:is([aria-current],:hover){background:#f6e9d4;border-radius:9px;color:#902f20}
+ #cjs-menu .m-list span{font-size:19px;width:25px;text-align:center}
+ #cjs-menu .m-list a:is(:nth-child(6),:nth-child(11)){margin-top:17px;position:relative}
+ #cjs-menu .m-list a:is(:nth-child(6),:nth-child(11)):before{content:"";position:absolute;top:-9px;left:8px;right:8px;border-top:1px solid #e8d8bd}
+ #cjs-menu .m-list a.m-line{justify-content:center;background:#137948;color:white;border-radius:12px;margin-top:15px}
+}

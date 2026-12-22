@@ -72,3 +72,74 @@
     }
   },true)
 })()
+;(()=>{
+  const items=[
+    ['🏠','官網首頁','/'],['📚','手作課程','/courses.html'],['🌸','作品訂製','/#tab-products'],
+    ['📜','國際認證','/#tab-cert'],['👩‍🏫','國際講師名錄','/international-paper-art-instructors.html'],
+    ['📅','全年節慶日曆','/festivals.html'],['📖','金紙小學堂','/paper-school.html'],
+    ['🏆','國際競賽回顧','/#tab-comp'],['💬','顧客評價','/changjiusheng-reviews.html'],
+    ['❤️','關於昌久貹','/about.html'],['💳','補填匯款後五碼','/#payment-lookup']
+  ]
+  const cartLink='<a class="m-cart" href="/#shopping-cart"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 3h3l3 13h13l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>購物車<span></span></a>'
+  const brand='<a class="m-brand" href="/"><img src="/cjs-elegant-badge.png" alt="">昌久貹</a>'
+  const bar=document.createElement('div')
+  bar.id='cjs-mobile'
+  bar.innerHTML='<div class="m-row"><button aria-controls="cjs-menu" aria-expanded="false">☰ 選單</button>'+brand+cartLink+'</div><div class="m-links">'+items.slice(1,4).map(([,label,url])=>'<a href="'+url+'">'+label+'</a>').join('')+'</div>'
+  const panel=document.createElement('dialog')
+  panel.id='cjs-menu'
+  panel.setAttribute('aria-label','網站選單')
+  panel.innerHTML='<div class="m-row"><button autofocus>✕ 關閉</button>'+brand+cartLink+'</div><div class="m-list">'+items.map(([icon,label,url])=>'<a href="'+url+'"><span aria-hidden="true">'+icon+'</span>'+label+'</a>').join('')+'<a class="m-line" href="https://line.me/R/ti/p/@929rrwer" target="_blank" rel="noopener">LINE　聯絡昌久貹</a></div>'
+  document.body.prepend(bar,panel)
+  const trigger=bar.querySelector('button')
+  const mobile=matchMedia('(max-width: 760px)')
+  trigger.onclick=()=>{
+    panel.showModal()
+    panel.scrollTop=0
+    trigger.setAttribute('aria-expanded','true')
+    document.documentElement.classList.add('m-lock')
+  }
+  panel.querySelector('button').onclick=()=>panel.close()
+  panel.onclose=()=>{
+    trigger.setAttribute('aria-expanded','false')
+    document.documentElement.classList.remove('m-lock')
+  }
+  mobile.addEventListener('change',()=>panel.close())
+  function mark(){
+    const path=location.pathname.replace(/index\.html$/,'')+(location.hash.startsWith('#tab-')?location.hash:'')
+    panel.querySelectorAll('.m-list a').forEach(a=>{
+      if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    })
+  }
+  mark()
+  window.addEventListener('hashchange',mark)
+  function action(hash){
+    if(hash==='#shopping-cart'&&typeof openCart==='function'){openCart();return true}
+    if(hash==='#payment-lookup'&&typeof openPaymentLookup==='function'){openPaymentLookup();return true}
+    return false
+  }
+  for(const root of [bar,panel])root.addEventListener('click',e=>{
+    const a=e.target.closest('a')
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return
+    panel.close()
+    if(action(a.hash))e.preventDefault()
+    else if(a.hash.startsWith('#tab-')&&window.CJS_PAGE==='home'){
+      e.preventDefault()
+      history.replaceState(null,'',a.href)
+      goTab(a.hash.slice(5))
+      mark()
+    }
+  })
+  if(action(location.hash))history.replaceState(null,'',location.pathname+location.search)
+  function restore(){
+    try{
+      const saved=JSON.parse(sessionStorage.getItem('cjs-basket')||'[]')
+      if(!Array.isArray(saved)||!saved.every(i=>i&&typeof i.name==='string'&&!/[<>]/.test(i.name)&&Number.isFinite(i.price)&&Number.isSafeInteger(i.qty)&&i.qty>0))return
+      if(typeof updateCount==='function'){cart=saved;updateCount()}
+      else document.querySelectorAll('.m-cart span').forEach(el=>el.textContent=saved.reduce((n,i)=>n+i.qty,0)||'')
+    }catch{}
+  }
+  restore()
+  window.addEventListener('pageshow',e=>{if(e.persisted){restore();if(document.querySelector('#cartOverlay.open'))renderCart()}})
+  if(document.querySelector('#cartOverlay.open'))renderCart()
+})()

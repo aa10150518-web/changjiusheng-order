@@ -591,7 +591,7 @@ textarea{resize:vertical;height:70px;}
 @media(max-width:600px){.hero-slide-1{background-image:url("images/responsive/home-hero-new-01.webp-480.webp")!important}.hero-slide-2{background-image:url("images/responsive/work-hero-01.webp-480.webp")!important}.hero-slide-3{background-image:url("images/responsive/work-hero-02.webp-480.webp")!important}.hero-slide-4{background-image:url("images/responsive/product-yongsi-01.webp-480.webp")!important}.hero-slide-5{background-image:url("images/responsive/work-hero-04.webp-480.webp")!important}}
 </style>
 <link rel="stylesheet" href="festivals.css"><script defer src="festival-dates.js"></script><script defer src="festivals.js"></script>
-<link rel="stylesheet" href="/cjs-site.css">
+<link rel="stylesheet" href="/cjs-site.css?v=menu1">
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments)}
@@ -599,7 +599,7 @@ gtag('js',new Date());
 gtag('config','G-XD5Q3EX613');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XD5Q3EX613"></script>
-<script defer src="/cjs-site.js"></script>
+<script defer src="/cjs-site.js?v=menu1"></script>
 </head>
 <body>
 <script>
@@ -1964,7 +1964,7 @@ function showHomeSection(sectionId){if(sectionId==='about-founder'&&currentPageN
 function closeTopMenus(){document.querySelectorAll('.top-menu-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-with-menu').forEach(t=>t.classList.remove('menu-open'));}
 function toggleTopMenu(type,event){if(event){event.preventDefault();event.stopPropagation();}const panel=document.getElementById('topMenu-'+type);const tab=event?.target?.closest('.tab-with-menu');const willOpen=panel&&!panel.classList.contains('active');closeTopMenus();closeCourseMenus();if(panel&&willOpen){panel.classList.add('active');tab?.classList.add('menu-open');}}
 function topTabFor(id){return [...document.querySelectorAll('.tab')].find(t=>{const text=t.textContent||'';return id==='courses'&&text.includes('課程專區')||id==='products'&&text.includes('作品訂製')||id==='cert'&&text.includes('國際認證')||id==='comp'&&text.includes('國際競賽');});}
-function scrollToTarget(target,extra=18){if(!target)return;const header=document.querySelector('.header')?.offsetHeight||0;const tabs=document.querySelector('.tabs')?.offsetHeight||0;const top=target.getBoundingClientRect().top+window.pageYOffset-header-tabs-extra;window.scrollTo({top:Math.max(top,0),behavior:'smooth'});}
+function scrollToTarget(target,extra=18){if(!target)return;const header=document.querySelector('.header')?.offsetHeight||0;const tabs=document.querySelector('.tabs')?.offsetHeight||0;const top=target.getBoundingClientRect().top+window.pageYOffset-header-tabs-extra-(document.getElementById('cjs-mobile')?.offsetHeight||0);window.scrollTo({top:Math.max(top,0),behavior:'smooth'});}
 function scrollToTabStart(id){const target=document.getElementById('tab-'+id);if(target)scrollToTarget(target,10);}
 function backToTop(){closeTopMenus();closeCourseMenus();window.scrollTo({top:0,behavior:'smooth'});}
 function closeCourseMenus(){document.querySelectorAll('.course-menu-wrap').forEach(w=>w.classList.remove('open'));}
@@ -2076,7 +2076,7 @@ function openBouquetTierPicker(){
 function confirmSession(){if(selectedSession===null){alert('請選擇項目');return;}const s=pickerItem.sessions[selectedSession];const price=s.price||pickerItem.price;const label=s.itemName?s.itemName:s.teacherName?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacherName}）`:s.loc==='課程班別'?`${pickerItem.name}（${s.date} · ${s.teacher}）`:s.teacher?`${pickerItem.name}（${s.loc} ${s.date} · ${s.teacher}）`:`${pickerItem.name}（${s.loc} ${s.date}）`;addToCartRaw(label,price);closeOverlay('pickerOverlay');showToast('✓ 已加入清單');}
 function addDirect(name,price,btn,origLabel){addToCartRaw(name,price);if(btn){btn.classList.add('added');btn.textContent='✓ 已加入';setTimeout(()=>{btn.classList.remove('added');btn.textContent=origLabel;},2000);}showToast('✓ 已加入清單');}
 function addToCartRaw(name,price){const ex=cart.find(i=>i.name===name);if(ex)ex.qty++;else cart.push({name,price,qty:1});updateCount();trackEvent('add_to_cart',{currency:analyticsCurrency,value:price||0,item_name:name,item_category:orderCategoryForItem(name)});}
-function updateCount(){const n=cart.reduce((s,i)=>s+i.qty,0);const el=document.getElementById('cartCount');el.textContent=n;el.style.display=n>0?'flex':'none';}
+function updateCount(){const n=cart.reduce((s,i)=>s+i.qty,0);try{sessionStorage.setItem('cjs-basket',JSON.stringify(cart))}catch{}document.querySelectorAll('.m-cart span').forEach(b=>b.textContent=n||'');const el=document.getElementById('cartCount');el.textContent=n;el.style.display=n>0?'flex':'none';}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
 function openInitialHash(){const hash=location.hash.replace('#','');const tabMap={'tab-courses':'courses','sec-paper':'courses','sec-marketing':'courses','tab-products':'products','tab-cert':'cert','tab-comp':'comp'};if(tabMap[hash]){const targetTab=topTabFor(tabMap[hash]);if(targetTab)switchTab(targetTab,tabMap[hash]);setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth',block:'start'}),80);return;}const target=document.getElementById(hash);if(target){if(hash==='international-instructor'){const tab=topTabFor('cert');if(tab)switchTab(tab,'cert',false);}else if(hash.startsWith('course-')){const tab=topTabFor('courses');if(tab)switchTab(tab,'courses',false);}else if(hash.startsWith('product-')){const tab=topTabFor('products');if(tab)switchTab(tab,'products',false);if(hash.includes('memorial')||hash.includes('yongsi')||hash.includes('fachuan'))switchProductCategory('memorial');}setTimeout(()=>scrollToTarget(target),100);}}
