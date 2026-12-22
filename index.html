@@ -644,6 +644,7 @@ textarea{resize:vertical;height:70px;}
 </script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="stylesheet" href="festivals.css"><script defer src="festival-dates.js"></script><script defer src="festivals.js"></script>
 </head>
 <body>
 <script>
@@ -668,6 +669,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
   <a class="tab" href="index.html">首頁</a>
   <a class="tab tab-with-menu" href="courses.html">📚 課程專區 <span class="tab-arrow-btn" role="button" aria-label="展開課程選單" onclick="toggleTopMenu('courses',event)">▾</span></a>
   <a class="tab tab-with-menu" href="index.html#tab-products" onclick="goPageTab('products');return false;">🌸 作品訂製 <span class="tab-arrow-btn" role="button" aria-label="展開作品選單" onclick="toggleTopMenu('products',event)">▾</span></a>
+  <a class="tab" href="festivals.html">節慶日曆</a>
   <a class="tab" href="paper-school.html">金紙小學堂</a>
   <a class="tab" href="about.html">關於我們</a>
   <a class="tab tab-with-menu" href="index.html#tab-cert" onclick="goPageTab('cert');return false;">📜 國際認證 <span class="tab-arrow-btn" role="button" aria-label="展開國際認證選單" onclick="toggleTopMenu('cert',event)">▾</span></a>
@@ -1207,45 +1209,9 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
   <div class="product-highlight" id="product-monthly-offers">
     <div class="highlight-panel">
       <div class="highlight-kicker">近期提醒</div>
-      <div class="highlight-title">祝壽與民俗日</div>
-      <div class="festival-list">
-        <div class="festival-item festival-item-highlight">
-          <div class="festival-name">福德正神尾牙</div>
-          <div class="festival-date">國曆 2027/01/23<br>農曆 12月16日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">送神</div>
-          <div class="festival-date">國曆 2027/01/31<br>農曆 12月24日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">拜天公</div>
-          <div class="festival-date">國曆 2027/02/04<br>農曆 12月28日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">大年初一</div>
-          <div class="festival-date">國曆 2027/02/06<br>農曆 1月1日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">接神日</div>
-          <div class="festival-date">國曆 2027/02/09<br>農曆 1月4日</div>
-        </div>
-        <div class="festival-item festival-item-highlight">
-          <div class="festival-name">迎財神</div>
-          <div class="festival-date">國曆 2027/02/10<br>農曆 1月5日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">清水祖師聖誕</div>
-          <div class="festival-date">國曆 2027/02/11<br>農曆 1月6日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">玉皇上帝聖誕</div>
-          <div class="festival-date">國曆 2027/02/14<br>農曆 1月9日</div>
-        </div>
-        <div class="festival-item">
-          <div class="festival-name">天官大帝聖誕／臨水夫人聖誕／元宵節</div>
-          <div class="festival-date">國曆 2027/02/20<br>農曆 1月15日</div>
-        </div>
-      </div>
+      <div class="highlight-title">祝壽與祭祀提醒</div>
+      <div id="festival-preview"></div>
+      <a class="all-days" href="festivals.html">查看全年神明生日與節慶 →</a>
       <div class="highlight-note">手工作品建議提前預訂，方便安排製作與取貨</div>
     </div>
     <div class="highlight-panel blessing-offers">
