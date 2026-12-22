@@ -1,10 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://changjiusheng.com/</loc>
-    <lastmod>2026-06-23</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://changjiusheng.com/images/course-haoshen-intro.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/course-haoshen-advanced.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/course-haoshen-five.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-yongsi-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-yongsi-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-yongsi-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-memorial-bucket-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-memorial-bucket-table-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-fachuan-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-haoshen-new-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-haoshen-new-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-haoshen-new-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-haoshen-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/course-haoshen-3-new.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-jiaoqian-new-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-jiaoqian-new-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-jiaoqian-new-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-jiaoqian-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-bouquet-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-bouquet-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-birthday-potted-flower-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-birthday-cake-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-shoutao-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-shoutao-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-shoutao-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-pineapple-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-small-dragon-boat-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-dragon-boat-36-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-dragon-boat-36-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-dragon-boat-36-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-yitongjin-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://changjiusheng.com/images/product-fortune-throne-01.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://changjiusheng.com/kaohsiung-joss-paper-art.html</loc>
@@ -20,13 +52,13 @@
   </url>
   <url>
     <loc>https://changjiusheng.com/about.html</loc>
-    <lastmod>2026-06-23</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://changjiusheng.com/courses.html</loc>
-    <lastmod>2026-06-23</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
