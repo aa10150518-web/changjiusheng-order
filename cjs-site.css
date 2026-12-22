@@ -103,3 +103,13 @@ html.m-lock{overflow:hidden}
  main figure #hero span{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
  #tab-courses .card a,body:has(#cjs-contact[data-product]) main a:not([class]){min-height:44px;display:inline-flex;align-items:center}
 }
+/* Match the mobile header and closed shortcuts until the deferred controls mount. */
+@media(max-width:760px){
+ body.cjs-loading:not(:has(>#cjs-mobile))::before{content:"";display:block;height:125px}
+ body.cjs-loading.page-courses:not(:has(>#cjs-mobile))::before{height:388px}
+ body.cjs-loading>:is(header,.top-bar,.header,.tabs),body.cjs-loading>main.wrap>.nav,
+ body.cjs-loading.page-home .brand-intro-inner.home-only:not(.easy-expanded){display:none!important}
+ body.cjs-loading.page-home .brand-intro:not(:has(.easy-story))::before{content:"";display:block;height:48px;margin-bottom:14px}
+ #cjs-mobile .m-brand img{aspect-ratio:1}
+ .page-courses .easy-courses h2{line-height:27px}
+}
