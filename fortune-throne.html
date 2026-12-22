@@ -9,10 +9,11 @@
 @media(max-width:730px){nav{height:68px}nav small{display:none}nav a:first-child{font-size:22px}aside{margin:16px 0;gap:10px}section{display:flex;flex-direction:column;align-items:stretch;gap:20px}#hero img{height:auto}h1{margin-top:5px}p{margin:12px 0}footer{margin-top:25px}.row{flex-wrap:wrap;gap:8px}}
 
 #thumbs{flex-wrap:wrap;gap:10px}#thumbs img{width:70px;height:70px}.price{font-weight:bold;margin:16px 0;color:#73331e}.placeholder{text-align:center;padding:18% 0;background:#f4ead6;border:1px solid #dfccad;border-radius:14px}.placeholder div{font-size:90px}.order{display:block;text-align:center;text-decoration:underline;text-underline-offset:4px;color:#863624;padding:8px}article,figure{min-width:0}#hero img{max-height:660px;object-fit:contain}@media(max-width:420px){#thumbs img{width:60px;height:60px}#thumbs{gap:6px}h1{font-size:31px}}
-</style></head><body>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","url":"https://changjiusheng.com/fortune-throne.html","name":"納財聚福寶座","description":"昌久貹台中手作・納財聚福寶座。以滿載的紙元寶搭配寶座造型，寓意納財聚福、安定圓滿。可作為供奉擺設，也適合在開業或入厝時送上祝福。 單顆 NT$3,680。","image":["https://changjiusheng.com/images/product-fortune-throne-01.webp"],"brand":{"@type":"Brand","name":"昌久貹"},"offers":{"@type":"Offer","name":"單顆","priceCurrency":"TWD","price":3680,"url":"https://changjiusheng.com/fortune-throne.html","seller":{"@type":"Organization","name":"昌久貹","url":"https://changjiusheng.com/"}}}</script>
+</head><body>
 <header><nav><a href="/"><img src="cjs-elegant-badge.png" alt="">昌久貹<small>金紙藝品文創</small></a><a href="/#tab-products">全部作品 ↗</a></nav></header>
 <main><aside><a href="/">首頁</a> / <a href="/#tab-products">作品訂製</a> / 納財聚福寶座</aside>
-<section><figure><button id="hero" aria-label="放大目前照片"><img src="images/product-fortune-throne-01.webp" alt="納財聚福寶座・寶座全景"><span>＋ 放大看細節</span></button></figure><article><small>台中手作　／　作品訂製</small><h1>納財聚福寶座</h1><b>開業祝賀・入厝祈福</b>
+<section><figure><button id="hero" aria-label="放大目前照片"><img decoding="async" srcset="images/responsive/product-fortune-throne-01.webp-480.webp 480w, images/product-fortune-throne-01.webp 1108w" sizes="(max-width: 600px) 95vw, 100vw" src="images/product-fortune-throne-01.webp" alt="納財聚福寶座・寶座全景"><span>＋ 放大看細節</span></button></figure><article><small>台中手作　／　作品訂製</small><h1>納財聚福寶座</h1><b>開業祝賀・入厝祈福</b>
 <p>以滿載的紙元寶搭配寶座造型，寓意納財聚福、安定圓滿。可作為供奉擺設，也適合在開業或入厝時送上祝福。</p>
 <div class="price">單顆 NT$3,680</div>
 <a class="cta" href="https://line.me/R/ti/p/@929rrwer">透過官方 LINE 詢問價格與交期　→</a>
@@ -25,7 +26,7 @@
 <script>
 const hero=document.querySelector('#hero'),photo=hero.querySelector('img'),box=document.querySelector('dialog'),buttons=document.querySelectorAll('[data-photo]')
 buttons.forEach(btn=>btn.onclick=()=>{
-photo.src=btn.dataset.photo;photo.alt=document.querySelector('h1').textContent+'・'+btn.textContent
+photo.removeAttribute("srcset");photo.src=btn.dataset.photo;photo.alt=document.querySelector('h1').textContent+'・'+btn.textContent
 buttons.forEach(el=>el.setAttribute('aria-pressed',el===btn))
 })
 hero.onclick=()=>{box.querySelector('img').src=photo.src;box.querySelector('img').alt=photo.alt;box.showModal()}
