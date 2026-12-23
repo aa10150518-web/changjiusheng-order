@@ -81,7 +81,7 @@
     ['❤️','關於昌久貹','/about.html'],['💳','補填匯款後五碼','/#payment-lookup']
   ]
   const cartLink='<a class="m-cart" href="/#shopping-cart"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 3h3l3 13h13l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>購物車<span></span></a>'
-  const brand='<a class="m-brand" href="/"><img src="/cjs-elegant-badge.png" alt="">昌久貹</a>'
+  const brand='<a class="m-brand" href="/"><img width="160" height="160" style="height:auto" src="/cjs-badge-160.png" alt="">昌久貹</a>'
   const bar=document.createElement('div')
   bar.id='cjs-mobile'
   bar.innerHTML='<div class="m-row"><button aria-controls="cjs-menu" aria-expanded="false">☰ 選單</button>'+brand+cartLink+'</div><div class="m-links">'+items.slice(1,4).map(([,label,url])=>'<a href="'+url+'">'+label+'</a>').join('')+'</div>'
