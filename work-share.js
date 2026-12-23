@@ -1,7 +1,8 @@
 ;(()=>{
   const root=document.getElementById('work-share')
   const course=root.dataset.course
-  const product=course||document.getElementById('cjs-contact').dataset.product
+  const article=root.dataset.article
+  const product=article||course||document.getElementById('cjs-contact').dataset.product
   const name=root.dataset.title||document.getElementById('cjs-contact').dataset.name
   const url=document.querySelector('link[rel=canonical]').href
   const title='昌久貹｜'+name
@@ -11,7 +12,11 @@
   panel.id='work-sheet'
   panel.setAttribute('aria-label','分享作品')
   panel.innerHTML='<div class="ws-title">分享作品<button aria-label="關閉">×</button></div><div class="ws-card"><img alt=""><div><strong></strong><small>昌久貹・作品訂製</small></div></div><div class="ws-row"><button data-method="line"><i>LINE</i>LINE</button><button data-method="facebook"><i>f</i>Facebook</button><button data-method="copy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg></i>複製連結</button><button data-method="native"><i>•••</i>更多</button></div><output aria-live="polite"></output><textarea readonly hidden aria-label="分享文字"></textarea><button class="ws-cancel">取消</button>'
-  if(course){
+  if(article){
+    root.innerHTML=root.innerHTML.replaceAll('作品','文章').replace('把這件文章分享給親友一起挑選','把這篇文章和昌久貹官網連結分享給親友')
+    panel.innerHTML=panel.innerHTML.replaceAll('分享作品','分享文章').replace('作品訂製','金紙小學堂')
+    panel.setAttribute('aria-label','分享文章')
+  }else if(course){
     root.innerHTML=root.innerHTML.replaceAll('作品','課程')
     panel.innerHTML=panel.innerHTML.replaceAll('作品','課程')
     panel.setAttribute('aria-label','分享課程')
@@ -21,10 +26,10 @@
   q('strong').textContent=name
   manual.value=message
   function track(event,method){
-    window.gtag?.('event',event,{method,content_type:course?'course':'product',item_id:product,item_name:name})
+    window.gtag?.('event',event,{method,content_type:article?"article":course?'course':'product',item_id:product,item_name:name})
   }
   root.querySelector('button').onclick=()=>{
-    q('img').src=course?document.querySelector('#hero img:not([hidden])').src:document.querySelector('#hero img')?.currentSrc||'/cjs-elegant-badge.png'
+    q('img').src=article?document.querySelector(".lead img").src:course?document.querySelector('#hero img:not([hidden])').src:document.querySelector('#hero img')?.currentSrc||'/cjs-elegant-badge.png'
     status.textContent='分享'+title+'與官網連結'
     manual.hidden=true
     panel.showModal()
