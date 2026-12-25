@@ -1055,8 +1055,8 @@ document.querySelectorAll('.hero-slide:not(.hero-slide-1)').forEach((slide,i)=>{
 
   <div class="card" id="course-realistic-flower">
     <div class="card-img course-photo-gallery realistic-flower-gallery">
-      <div class="course-photo-tile"><img decoding="async" loading="lazy" srcset="images/responsive/course-realistic-flower-01.webp-480.webp 480w, images/course-realistic-flower-01.webp 1108w" sizes="(max-width: 600px) 95vw, 100vw" src="images/course-realistic-flower-01.webp" alt="擬真紙藝花職能檢定作品" style="display: block;"></div>
       <div class="course-photo-tile"><img decoding="async" loading="lazy" srcset="images/responsive/course-realistic-flower-02.webp-480.webp 480w, images/course-realistic-flower-02.webp 1108w" sizes="(max-width: 600px) 95vw, 100vw" src="images/course-realistic-flower-02.webp" alt="擬真紙藝花職能檢定花藝作品" style="display: block;"></div>
+      <div class="course-photo-tile"><img decoding="async" loading="lazy" srcset="images/responsive/course-realistic-flower-01.webp-480.webp 480w, images/course-realistic-flower-01.webp 1108w" sizes="(max-width: 600px) 95vw, 100vw" src="images/course-realistic-flower-01.webp" alt="擬真紙藝花職能檢定作品" style="display: block;"></div>
     </div>
     <div class="card-body">
       <div class="card-tag">紙藝花 · 職能檢定</div>
@@ -2371,6 +2371,8 @@ initProductGalleries();
     const tile=el('div','tile');
     tile.append(el('strong','',card.querySelector('.price').textContent.trim()+(card.querySelector('.price-unit')?.textContent.trim().replace('/ ','／')||'')),el('button','tile-btn'));
     card.append(tile);
+    const pic=card.querySelector('.card-img img'),small=(pic.getAttribute('srcset')||pic.getAttribute('src')).trim().split(/\s/)[0];
+    card.style.setProperty('--photo','url("'+new URL(small,location.href).href+'")');
     card.addEventListener('click',e=>{
       const open=card.classList.contains('open');
       if(open&&!e.target.closest('.tile-btn')||e.target.closest('.lesson-link'))return;

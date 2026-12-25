@@ -133,3 +133,11 @@ body.is-tab-view #tab-products .mini-grid:has(#product-haoshen){grid-template-co
 .cert-meta:empty{display:none}
 #tab-cert .cert-row .card-footer{width:auto;margin-top:4px}
 }
+/* 課程照片完整顯示，不裁切；空隙用同一張照片的模糊底補滿 */
+.tiles .card:not(.open) .card-img{aspect-ratio:4/5;position:relative;overflow:hidden;background:#f4e6c9}
+.tiles .card:not(.open) .card-img::before{content:'';position:absolute;inset:-24px;background:var(--photo) center/cover;filter:blur(16px) brightness(1.08);opacity:.6}
+.tiles .card:not(.open) .card-img>*{position:relative;background:none}
+.tiles .card:not(.open) .card-img img,.tiles .card.open .card-img img{object-fit:contain!important;object-position:center!important}
+.tiles .card:not(.open) .card-img img{background:none!important}
+.tiles .card.open .course-photo-gallery,.tiles .card.open .course-photo-duo,.tiles .card.open .poster-duo{grid-template-rows:minmax(0,1fr);align-items:stretch!important}
+.tiles .card.open .card-img img{min-height:0}
