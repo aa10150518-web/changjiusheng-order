@@ -1,0 +1,135 @@
+/* 官網第一批改善 v0.5 */
+.story-v2 a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:8px;border:1px solid #7a3021;color:#7a3021;background:#fffdf8;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:1px;box-sizing:border-box}
+.story-v2 h1{font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;color:#2a1f0e;letter-spacing:2px;line-height:1.6}
+.story-v2{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;max-width:860px;margin:0 auto;padding:52px 20px}
+.story-v2 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.story-v2 h1{font-size:26px;margin:8px 0 12px}
+.story-v2 p{color:#5a4830;line-height:1.9;font-size:16px;margin:0 0 18px}
+.reviews-v2{background:#fbf5e9;padding:36px 18px;border-top:1px solid #e6d6b5}
+.review-list,.review-more{max-width:760px;margin:auto}
+.review-more>summary{min-height:50px;display:flex;align-items:center;justify-content:center;border:1px solid #cdb27c;border-radius:8px;background:#fffdf8;color:#6d3c1d;font-weight:700;font-size:15px;cursor:pointer;margin:4px 0 14px}
+.date-ask{color:#6b4a1f;font-size:15px;line-height:1.8}
+a.add-btn.ask-date{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff!important;box-sizing:border-box}
+@media(max-width:760px){
+.story-v2{grid-template-columns:1fr;text-align:center;gap:18px;padding:36px 20px 40px}
+.story-v2 img{width:200px;margin:auto}.story-v2 h1{font-size:22px;letter-spacing:1px}
+.page-about .hero h1,.page-courses .hero h1{font-size:25px;letter-spacing:1px}
+}
+.story-v2 small{color:#8b5a1f;font-size:14px;letter-spacing:2px}
+.page-home .hero.hero-photos{padding:0;height:560px;background:#e9dcc3}
+.hero-photos::before,.hero-photos .hero-media::after{display:none}
+@media(max-width:760px){.page-home .hero.hero-photos{height:auto;aspect-ratio:1}}
+/* 整組提前 1.6 秒，第一張一開啟就完整顯示 */
+.hero-photos .hero-slide-1{animation-delay:-1.6s}
+.hero-photos .hero-slide-2{animation-delay:2.4s}
+.hero-photos .hero-slide-3{animation-delay:6.4s}
+.hero-photos .hero-slide-4{animation-delay:10.4s}
+.hero-photos .hero-slide-5{animation-delay:14.4s}
+/* 龍船是直式照片：電腦版完整置中，兩側用同一張照片模糊延伸 */
+@media(min-width:761px){
+.hero-photos .hero-slide-3{background-image:none!important}
+.hero-photos .hero-slide-3::before,.hero-photos .hero-slide-3::after{content:"";position:absolute;background:url(images/hero-dragon-boat.jpg) center/cover}
+.hero-photos .hero-slide-3::before{inset:-120px;filter:blur(60px) brightness(.85)}
+.hero-photos .hero-slide-3::after{top:0;bottom:0;left:50%;aspect-ratio:1108/1020;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent)}
+.hero-photos .hero-slide-3.wait-photo::before,.hero-photos .hero-slide-3.wait-photo::after{background-image:none}
+}
+/* 訂單送出失敗提示 */
+#orderFail{margin-top:14px;padding:16px;border:1px solid #c0573f;border-radius:10px;background:#fff6f1;color:#5a2a1c;line-height:1.8;font-size:15px}
+#orderFail strong{font-size:18px}#orderFail p{margin:6px 0 12px}
+#orderFail button{width:100%;min-height:48px;margin-top:8px;border:1px solid #7a3021;border-radius:8px;background:#fff;color:#7a3021;font:inherit;font-weight:700;cursor:pointer}
+#orderFail button:first-of-type{background:#7a3021;color:#fff}
+#orderFail textarea{width:100%;height:140px;margin-top:10px;font-size:14px;box-sizing:border-box}
+#orderFail [hidden],#orderFail[hidden]{display:none}
+/* 課程小卡 */
+.tiles #sec-paper,.tiles #sec-marketing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles .sec-label{grid-column:1/-1}
+.tiles:not(.show-all) .card.more,.tiles:not(.show-all) #sec-marketing{display:none}
+.tiles .card{margin:0}
+.tiles .card.open{grid-column:1/-1}
+.tiles .card:not(.open){display:flex;flex-direction:column;cursor:pointer}
+.tiles .card:not(.open)>:not(.card-img):not(.card-body):not(.tile),.tiles .card:not(.open) .card-body>:not(.card-title):not(.card-subtitle):not(.card-subtitle+.card-desc):not(.lesson-link),.tiles .card:not(.open) .card-img>:nth-child(n+2){display:none!important}
+.tiles .card:not(.open) .card-img{height:auto!important;aspect-ratio:1;display:block;flex:none}
+.tiles .card:not(.open) .card-img>*,.tiles .card:not(.open) .card-img img{width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important}
+.tiles .card:not(.open) .card-body{padding:10px 10px 0 12px;flex:1}
+.tiles .card:not(.open) .card-title{font-size:16px;letter-spacing:0;margin:0}
+.tile{padding:6px 10px 12px 12px}
+.tile-btn,.course-all{width:100%;min-height:44px;border:1px solid #7a3021;border-radius:8px;background:#fff;color:#7a3021;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.course-all{min-height:54px;margin-top:16px;background:#7a3021;color:#fff;font-size:17px}
+@media(max-width:760px){.tiles #sec-paper,.tiles #sec-marketing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles .card:not(.open) .card-img[class*="poster"] img{object-position:top!important}
+.tiles .card:not(.open) .card-title{margin-bottom:6px}
+.tiles .card:not(.open) .card-subtitle{font-size:14px;line-height:1.55;color:#7a3021;font-weight:700;margin-bottom:6px}
+.tiles .card:not(.open) .card-desc{font-size:14px;line-height:1.65;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.tiles .card:not(.open) .card-body{display:flex;flex-direction:column}
+.tiles .card:not(.open) .lesson-link{order:9;margin-top:auto;font-size:14px;line-height:1.4}
+.tile strong{display:block;color:#7a3021;font-size:20px;margin-bottom:8px}
+.tiles .card.open .tile strong{display:none}
+@media(min-width:900px){
+.main:has(.tiles){max-width:1280px;padding:26px 24px 48px}
+#tab-courses.tiles{max-width:none;padding:24px 28px 30px}
+.tiles #sec-paper,.tiles #sec-marketing{gap:22px}
+.tiles .card:not(.open) .card-img{aspect-ratio:4/3}
+.tiles .card:not(.open) .card-body{padding:16px 18px 0 20px}
+.tiles .card:not(.open) .card-title{font-size:20px}
+.tiles .card:not(.open) .card-subtitle,.tiles .card:not(.open) .card-desc{font-size:16px}
+.tile{padding:6px 18px 18px 20px}
+.tile strong{font-size:24px}
+.tile-btn{font-size:16px}
+.tiles .card.open{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.tiles .card.open>*{grid-column:2}
+.tiles .card.open>.card-img{grid-column:1;grid-row:1/span 9;align-self:start}
+.main:has(.tiles)~.reviews-v2 .review-list,.main:has(.tiles)~.reviews-v2 .review-more{max-width:1230px}
+.main:has(.tiles)~.reviews-v2 .review-list{columns:2;column-gap:20px}
+.main:has(.tiles)~.reviews-v2 .review-list>*{break-inside:avoid}
+}
+@media(max-width:760px){.tiles .card:not(.open) .lesson-link{font-size:13px;letter-spacing:-.3px;margin-right:-8px}}
+@media(min-width:900px){.tiles .card.open>.course-photo-duo,.tiles .card.open>.course-photo-gallery:not([class*="poster"]):not(.realistic-flower-gallery){height:490px}}
+/* 電腦版加寬：作品訂製、國際認證 */
+@media(min-width:900px){
+body.is-tab-view .main{max-width:1280px;padding:26px 24px 48px}
+body.is-tab-view #tab-products{max-width:none;padding:24px 28px 30px}
+body.is-tab-view #tab-products .mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+#tab-products .seo-local-actions{margin-bottom:16px}
+}
+@media(min-width:900px){
+body.is-tab-view #tab-products .mini-grid:has(#product-haoshen){grid-template-columns:1fr 1fr}
+.mini-grid:has(#product-haoshen)>.mini-card{display:grid;grid-template-columns:1.35fr 1fr}
+.mini-grid:has(#product-haoshen)>.mini-card>:first-child{height:auto!important;min-height:270px;contain:size;border:0}
+.mini-grid:has(#product-haoshen) .mini-card-copy{padding:20px 16px;min-width:0}
+#tab-products .mini-grid:has(#product-birthday-cake) :is(.mini-photo,.product-gallery){height:235px}
+#tab-products .mini-title{font-size:18px;font-weight:700}
+#tab-products .mini-desc{font-size:14px;line-height:1.65}
+#tab-products[data-product-category="memorial"] #product-yongsi{display:grid!important;grid-template-columns:1.9fr 1fr;grid-template-rows:1fr auto auto;margin-bottom:22px}
+#product-yongsi>*{grid-column:2}
+#product-yongsi>.product-card-photos{grid-column:1;grid-row:1/4;border:0}
+#product-yongsi .card-footer{flex-wrap:wrap}
+}
+@media(min-width:1200px){body.is-tab-view #tab-products .mini-grid:has(#product-birthday-cake){grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+@media(min-width:900px){
+#tab-products[data-product-category="memorial"] #festival-preview{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+}
+/* 國際認證：簡化版 */
+#tab-cert{max-width:1232px;background:#fffdf8;border:1px solid #e6d6b5;box-shadow:none;padding:0;overflow:hidden}
+.cert-hero{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;background:#fbf5e9}
+.cert-hero img{width:100%;height:380px;object-fit:cover;object-position:center 58%}
+.cert-hero-copy{padding:32px 40px}
+.cert-hero h2{font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-size:36px;letter-spacing:3px;color:#3a2a18;margin:0 0 10px}
+.cert-hero p{font-size:18px;line-height:1.7;color:#6b563f;margin:0}
+#tab-cert .cert-row{display:grid;grid-template-columns:1.5fr 1fr auto;gap:32px;align-items:center;margin:0;padding:26px 40px;background:none;border:0;border-top:1px solid #eadfc9;border-radius:0;box-shadow:none;transform:none}
+#tab-cert .cert-row::before{display:none}
+#tab-cert .cert-row .card-body{padding:0}
+#tab-cert .cert-row .card-title{font-size:21px;margin-bottom:6px}
+#tab-cert .cert-row .card-desc{font-size:15px;line-height:1.7}
+#tab-cert .cert-row .card-note{font-size:14px;color:#7a3021;margin-top:4px}
+.cert-meta{font-size:15px;line-height:1.7;color:#6b563f}
+#tab-cert .cert-row .card-footer{padding:0;background:none;border:0;width:250px}
+#tab-cert .cert-row .add-btn{min-height:44px;font-size:15px}
+@media(max-width:760px){
+.cert-hero{grid-template-columns:1fr}
+.cert-hero img{height:210px;order:-1}
+.cert-hero-copy{padding:20px}
+.cert-hero h2{font-size:27px}.cert-hero p{font-size:16px}
+#tab-cert .cert-row{grid-template-columns:1fr;gap:8px;padding:20px}
+.cert-meta:empty{display:none}
+#tab-cert .cert-row .card-footer{width:auto;margin-top:4px}
+}
