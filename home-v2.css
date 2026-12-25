@@ -19,6 +19,11 @@ a.add-btn.ask-date{display:inline-flex;align-items:center;justify-content:center
 .page-home .hero.hero-photos{padding:0;height:560px;background:#e9dcc3}
 .hero-photos::before,.hero-photos .hero-media::after{display:none}
 @media(max-width:760px){.page-home .hero.hero-photos{height:auto;aspect-ratio:1}}
+/* 手機分頁：作品訂製輪播與首頁同大小；國際認證、國際競賽不顯示輪播 */
+@media(max-width:760px){
+body[data-tab="products"] .hero.hero-photos{padding:0;height:auto;min-height:0;aspect-ratio:1;background:#e9dcc3}
+body:is([data-tab="cert"],[data-tab="comp"]) .hero{display:none}
+}
 /* 整組提前 1.6 秒，第一張一開啟就完整顯示 */
 .hero-photos .hero-slide-1{animation-delay:-1.6s}
 .hero-photos .hero-slide-2{animation-delay:2.4s}
