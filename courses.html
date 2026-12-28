@@ -641,6 +641,7 @@ src="https://www.facebook.com/tr?id=967670906241325&amp;ev=PageView&amp;noscript
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 進階</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-haoshen','paper')">好神花紙藝課 <span>供花</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-haoshen-five','paper')">好神花課程 <span>五款紙藝花</span></button>
+        <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-haoshen-sedan','paper')">好神花轎前花課程 <span>三款花型</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-yongsi','paper')">永思花紙藝課 <span>追思</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-qifu-chengdeng','paper')">祈福誠燈課程 <span>祈福供燈</span></button>
         <button class="top-menu-item" type="button" onclick="jumpTopCourse('course-yanwanglai','paper')">焰旺來課程 <span>認證班</span></button>
@@ -879,6 +880,7 @@ document.querySelectorAll('.hero-slide:not(.hero-slide-1)').forEach((slide,i)=>{
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-bouquet','paper')">福願花束手作班 <span>入門 / 進階</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-haoshen','paper')">好神花紙藝課 <span>供花製作</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-haoshen-five','paper')">好神花課程 <span>五款紙藝花</span></button>
+        <button class="course-menu-item" type="button" onclick="jumpToCourse('course-haoshen-sedan','paper')">好神花轎前花課程 <span>三款花型</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-yongsi','paper')">永思花紙藝課 <span>追思作品</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-qifu-chengdeng','paper')">祈福誠燈課程 <span>祈福供燈</span></button>
         <button class="course-menu-item" type="button" onclick="jumpToCourse('course-yanwanglai','paper')">焰旺來課程 <span>認證班</span></button>
@@ -980,6 +982,23 @@ document.querySelectorAll('.hero-slide:not(.hero-slide-1)').forEach((slide,i)=>{
     </div>
   </div>
 
+
+  <div class="card" id="course-haoshen-sedan">
+    <div class="card-img course-photo-single">
+      <img decoding="async" loading="lazy" srcset="images/responsive/course-haoshen-sedan.jpg-480.webp 480w, images/course-haoshen-sedan.jpg 1536w" sizes="(max-width: 600px) 95vw, 100vw" src="images/course-haoshen-sedan.jpg" alt="好神花轎前花課程海報" style="display: block;">
+    </div>
+    <div class="card-body">
+      <div class="card-tag">紙藝 · 轎前花</div>
+      <div class="card-title">好神花轎前花課程</div><a class="lesson-link" style="display:inline-flex;align-items:center;min-height:44px;color:#843921;text-decoration:underline;font-weight:700" href="/course-haoshen-sedan.html">查看課程詳情與分享 ↗</a>
+      <div class="card-subtitle">一次學會三款花型</div>
+      <div class="card-desc">課程作品有 2.0 轎前花一束、3.0 轎前花兩束、S 花束一束。<br><br>🎁 報名贈送一桶金線上課程。</div>
+    </div>
+    <div class="pills"><div class="pill" style="background:#FFFBEC;border-color:#C9A84C;color:#8B6B1A;">📍 上課地點請洽老師</div></div>
+    <div class="card-footer">
+      <div class="price-wrap"><div><span class="price">$25,800</span></div><div class="price-note">贈一桶金線上課程</div></div>
+      <button class="add-btn" onclick="addDirect('好神花轎前花課程',25800,this,'加入購物車')">加入購物車</button>
+    </div>
+  </div>
 
   <div class="card" id="course-yongsi">
     <div class="card-img course-photo-single">
@@ -2399,7 +2418,7 @@ window.addEventListener('load',()=>{
  const button=document.getElementById(id)?.querySelector('.add-btn')
  if(!button)return
  history.replaceState(null,'',location.pathname+location.hash)
- if(id==='course-qifu-chengdeng'||button.classList.contains('ask-date')){
+ if(id==='course-qifu-chengdeng'||id==='course-haoshen-sedan'||button.classList.contains('ask-date')){
    button.focus({preventScroll:true})
    return
  }
