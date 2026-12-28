@@ -168,3 +168,5 @@ body.is-tab-view #tab-products .mini-grid:has(#product-birthday-cake){grid-templ
 #tab-products #product-shoutao{grid-column:1/-1}
 #tab-products #product-shoutao .style-prices{font-size:16px;padding:0 8px}
 }
+/* 近期主打只剩一款時：左圖右文 */
+@media(min-width:900px){#tab-products[data-product-category="blessing"] .product-blessing.offer-item.feature:only-child{display:flex!important;grid-column:1/-1;flex-direction:row}#tab-products .offer-item:only-child .offer-thumb{flex:0 0 46%;border-bottom:0}#tab-products .offer-item:only-child .offer-copy{justify-content:center;padding:20px}#tab-products .offer-item:only-child .offer-actions{margin-top:14px}}
