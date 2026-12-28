@@ -2,6 +2,7 @@
   const root=document.getElementById('work-share')
   const course=root.dataset.course
   const article=root.dataset.article
+  const cert=root.dataset.cert
   const product=article||course||document.getElementById('cjs-contact').dataset.product
   const name=root.dataset.title||document.getElementById('cjs-contact').dataset.name
   const url=document.querySelector('link[rel=canonical]').href
@@ -21,12 +22,17 @@
     panel.innerHTML=panel.innerHTML.replaceAll('作品','課程')
     panel.setAttribute('aria-label','分享課程')
   }
+  if(cert){
+    root.innerHTML=root.innerHTML.replace('分享作品','分享報考資訊').replace('把這件作品分享給親友一起挑選','傳到 LINE，給想報考的人看')
+    panel.innerHTML=panel.innerHTML.replaceAll('分享作品','分享報考資訊').replace('作品訂製','國際認證')
+    panel.setAttribute('aria-label','分享報考資訊')
+  }
   document.body.append(panel)
   const q=s=>panel.querySelector(s),status=q('output'),manual=q('textarea')
   q('strong').textContent=name
   manual.value=message
   function track(event,method){
-    window.gtag?.('event',event,{method,content_type:article?"article":course?'course':'product',item_id:product,item_name:name})
+    window.gtag?.('event',event,{method,content_type:article?"article":course?'course':cert?'certification':'product',item_id:product,item_name:name})
   }
   root.querySelector('button').onclick=()=>{
     q('img').src=article?document.querySelector(".lead img").src:course?document.querySelector('#hero img:not([hidden])').src:document.querySelector('#hero img')?.currentSrc||'/cjs-elegant-badge.png'

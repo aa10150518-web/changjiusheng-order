@@ -630,7 +630,7 @@ gtag('js',new Date());
 gtag('config','G-XD5Q3EX613');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XD5Q3EX613"></script>
-<link rel="stylesheet" href="/home-v2.css?v=16"><script defer src="/cjs-site.js?v=fast1"></script>
+<link rel="stylesheet" href="/home-v2.css?v=17"><script defer src="/cjs-site.js?v=fast1"></script>
 <style>.hero-media .hero-slide.wait-photo{background-image:none!important}</style><link rel="preload" as="image" href="images/responsive/home-hero-new-01-960.jpg" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/home-hero-new-01.webp" media="(min-width:601px)" fetchpriority="high">
 </head>
@@ -1284,43 +1284,48 @@ document.querySelectorAll('.hero-slide:not(.hero-slide-1)').forEach((slide,i)=>{
     <div class="cert-hero-copy"><h2>國際認證</h2><p>把作品能力，變成看得見的證明</p></div>
     <img decoding="async" loading="lazy" srcset="images/responsive/cert-scene-02.webp-480.webp 480w, images/cert-scene-02.webp 1477w" sizes="(max-width: 600px) 95vw, 100vw" src="images/cert-scene-02.webp" alt="昌久貹 JYCP 技能認證合照" style="display: block;">
   </div>
-  <div class="card cert-row">
+  <div class="card cert-row" id="cert-beginner">
     <div class="card-body">
       <div class="card-title">初級紙藝師認證考核</div>
       <div class="card-desc">通過考核，取得 JYCP 初級紙藝師國際 ISO 認證證書</div>
+      <a class="cert-link" href="cert-beginner.html" aria-label="查看初級紙藝師認證考核詳情與分享">查看詳情與分享 →</a>
     </div>
     <div class="cert-meta">台中、高雄</div>
     <div class="card-footer"><div><span class="price">$2,500</span><span class="price-unit">/ 人</span></div><button class="add-btn" onclick="addDirect('初級紙藝師認證考核',2500,this,'立即報名')">立即報名</button></div>
   </div>
-  <div class="card cert-row">
+  <div class="card cert-row" id="cert-single">
     <div class="card-body">
       <div class="card-title">單一項目認證</div>
       <div class="card-desc">選擇單一作品類別進行考核，取得該項目 JYCP 認證資格</div>
+      <a class="cert-link" href="cert-single.html" aria-label="查看單一項目認證詳情與分享">查看詳情與分享 →</a>
     </div>
     <div class="cert-meta">蛋糕塔、元寶塔、一桶金、花束、龍船、鳳梨<br>台中、高雄</div>
     <div class="card-footer"><div><span class="price">$2,500</span><span class="price-unit">/ 人</span></div><button class="add-btn" onclick="addDirect('單一項目認證',2500,this,'立即報名')">立即報名</button></div>
   </div>
-  <div class="card cert-row">
+  <div class="card cert-row" id="cert-mock-exam">
     <div class="card-body">
       <div class="card-title">認證模擬考</div>
       <div class="card-desc">正式考前模擬練習，掌握考試節奏，提升通過率</div>
+      <a class="cert-link" href="cert-mock-exam.html" aria-label="查看認證模擬考詳情與分享">查看詳情與分享 →</a>
     </div>
     <div class="cert-meta">初級紙藝師、單一認證<br>台中、線上</div>
     <div class="card-footer"><div><span class="price">$3,000</span><span class="price-unit">/ 人</span></div><button class="add-btn" onclick="addDirect('認證模擬考',3000,this,'立即報名')">立即報名</button></div>
   </div>
-  <div class="card cert-row">
+  <div class="card cert-row" id="cert-instructor">
     <div class="card-body">
       <div class="card-title">國際講師｜紙藝文創</div>
       <div class="card-desc">取得國際講師資格與 JYCP 國際講師 ISO 認證證書，具備開課教學能力</div>
       <div class="card-note">需持有三項 JYCP 認證方可報考</div>
+      <a class="cert-link" href="cert-instructor.html" aria-label="查看國際講師｜紙藝文創詳情與分享">查看詳情與分享 →</a>
     </div>
     <div class="cert-meta">含完整課程培訓與考試報名費用<br>台中</div>
     <div class="card-footer"><div><span class="price">$25,000</span><span class="price-unit">/ 人</span></div><button class="add-btn" onclick="addDirect('國際講師｜紙藝文創認證',25000,this,'立即報名')">立即報名</button></div>
   </div>
-  <div class="card cert-row">
+  <div class="card cert-row" id="cert-question-bank">
     <div class="card-body">
       <div class="card-title">初級紙藝師認證題庫</div>
       <div class="card-desc">精選考題與解析，自主備考、隨時練習</div>
+      <a class="cert-link" href="cert-question-bank.html" aria-label="查看初級紙藝師認證題庫詳情與分享">查看詳情與分享 →</a>
     </div>
     <div class="cert-meta"></div>
     <div class="card-footer"><div><span class="price">$250</span><span class="price-unit">/ 份</span></div><button class="add-btn" onclick="addDirect('認證題庫',250,this,'加入購買')">加入購買</button></div>
@@ -2118,7 +2123,7 @@ function addToCartRaw(name,price){if(window.cjsCheckCart?.(name)===false)return 
 function updateCount(){const n=cart.reduce((s,i)=>s+i.qty,0);try{sessionStorage.setItem('cjs-basket',JSON.stringify(cart))}catch{}document.querySelectorAll('.m-cart span').forEach(b=>b.textContent=n||'');const el=document.getElementById('cartCount');el.textContent=n;el.style.display=n>0?'flex':'none';}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
-function openInitialHash(){const hash=location.hash.replace('#','');const tabMap={'tab-courses':'courses','sec-paper':'courses','sec-marketing':'courses','tab-products':'products','tab-cert':'cert','tab-comp':'comp'};if(tabMap[hash]){const targetTab=topTabFor(tabMap[hash]);if(targetTab)switchTab(targetTab,tabMap[hash]);setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth',block:'start'}),80);return;}const target=document.getElementById(hash);if(target){if(hash==='international-instructor'){const tab=topTabFor('cert');if(tab)switchTab(tab,'cert',false);}else if(hash.startsWith('course-')){const tab=topTabFor('courses');if(tab)switchTab(tab,'courses',false);}else if(hash.startsWith('product-')){const tab=topTabFor('products');if(tab)switchTab(tab,'products',false);if(hash.includes('memorial')||hash.includes('yongsi')||hash.includes('fachuan'))switchProductCategory('memorial');}setTimeout(()=>scrollToTarget(target),100);}}
+function openInitialHash(){const hash=location.hash.replace('#','');const tabMap={'tab-courses':'courses','sec-paper':'courses','sec-marketing':'courses','tab-products':'products','tab-cert':'cert','tab-comp':'comp'};if(tabMap[hash]){const targetTab=topTabFor(tabMap[hash]);if(targetTab)switchTab(targetTab,tabMap[hash]);setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth',block:'start'}),80);return;}const target=document.getElementById(hash);if(target){if(hash==='international-instructor'||hash.startsWith('cert-')){const tab=topTabFor('cert');if(tab)switchTab(tab,'cert',false);}else if(hash.startsWith('course-')){const tab=topTabFor('courses');if(tab)switchTab(tab,'courses',false);}else if(hash.startsWith('product-')){const tab=topTabFor('products');if(tab)switchTab(tab,'products',false);if(hash.includes('memorial')||hash.includes('yongsi')||hash.includes('fachuan'))switchProductCategory('memorial');}setTimeout(()=>scrollToTarget(target),100);}}
 function syncPageNav(){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(currentPageName()==='home'){const homeTab=[...document.querySelectorAll('.tab')].find(t=>(t.textContent||'').trim()==='首頁');if(homeTab)homeTab.classList.add('active');return;}if(currentPageName()==='courses'){const tab=topTabFor('courses');if(tab)switchTab(tab,'courses',false);return;}if(currentPageName()==='about'){const aboutTab=[...document.querySelectorAll('.tab')].find(t=>(t.textContent||'').includes('關於我們'));if(aboutTab)aboutTab.classList.add('active');return;}}
 window.addEventListener('load',()=>{syncPageNav();if(location.hash)openInitialHash();});
 function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('open');}
