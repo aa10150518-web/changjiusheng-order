@@ -1,3 +1,27 @@
+/* Photos: try again when one fails to load. */
+(()=>{
+  const waits=[1000,3000,8000],tries=new WeakMap()
+  const local=u=>u&&u.startsWith(location.origin+'/images/')
+  const tag=(u,n)=>u.split('?')[0]+'?retry='+n
+  function again(img){
+    if(!local(img.src))return
+    const n=tries.get(img)||0
+    if(n>=waits.length)return
+    tries.set(img,n+1)
+    const src=img.src.split('?')[0]
+    setTimeout(()=>{
+      if(img.src.split('?')[0]!==src)return
+      img.loading='eager'
+      const set=img.getAttribute('srcset')
+      if(set)img.srcset=set.split(',').map(p=>{const q=p.trim().split(/\s+/);q[0]=tag(q[0],n+1);return q.join(' ')}).join(', ')
+      img.src=tag(src,n+1)
+    },waits[n])
+  }
+  document.addEventListener('error',e=>{if(e.target.tagName==='IMG')again(e.target)},true)
+  const failed=i=>i.complete&&i.currentSrc&&!i.naturalWidth
+  document.querySelectorAll('img').forEach(i=>{if(failed(i))again(i)})
+  addEventListener('online',()=>document.querySelectorAll('img').forEach(i=>{if(failed(i)){tries.delete(i);again(i)}}))
+})();
 /* Shared navigation, contact and measurement for the public website. */
 (()=>{
   const dock=document.getElementById('cjs-tools')
